@@ -1,0 +1,599 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: '-'
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.3@5a7f82fa86e28332ad51941d0b491c1e8a38ead539656442f7bf4c6129cd15fa
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.0.42@85e7bb71e461653ac101330c751973085dfdde26c906b07d7dff8030c95bc39e
+kind: app
+version: 0.3.1
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1754761046443-source-1756422209978-target
+      source: '1754761046443'
+      sourceHandle: source
+      target: '1756422209978'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1756422209978-source-1754761053585-target
+      source: '1756422209978'
+      sourceHandle: source
+      target: '1754761053585'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1754761046443-source-1756422227528-target
+      source: '1754761046443'
+      sourceHandle: source
+      target: '1756422227528'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1754761046443-source-1756422230011-target
+      source: '1754761046443'
+      sourceHandle: source
+      target: '1756422230011'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1756422227528-source-1754761053585-target
+      source: '1756422227528'
+      sourceHandle: source
+      target: '1754761053585'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1756422230011-source-1754761053585-target
+      source: '1756422230011'
+      sourceHandle: source
+      target: '1754761053585'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1754761053585-source-1756423623976-target
+      source: '1754761053585'
+      sourceHandle: source
+      target: '1756423623976'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: text
+          max_length: 5
+          options: []
+          required: true
+          type: file-list
+          variable: text
+      height: 90
+      id: '1754761046443'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+          mode: chat
+          name: gpt-5
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: b9cd606b-9d69-41c3-9d2b-26b2f563852a
+          role: system
+          text: "This is a set of location description recognition problems.\n   \
+            \   \n      The {{#1754761046443.text#}} is a sentence containing location\
+            \ descriptions.\n\n\n      The goal is to infer which parts of the sentence\
+            \ represent location descriptions, their categories, and split different\
+            \ location descriptions with ``;''.\n      \n      --\n      \n      Sentence:\
+            \ Streets Flooded: Almeda Genoa Rd. from Windmill Lakes Blvd. to Rowlett\
+            \ Rd. HurricaneHarvey Houston  \n\n\n      Q: Which parts of this sentence\
+            \ represent location descriptions?  \n\n\n      A: C11: Almeda Genoa Rd.\
+            \ from Windmill Lakes Blvd. to Rowlett Rd.; C9: Houston\n      \n    \
+            \  --\n      \n      Sentence: Anyone doing high water rescues in the\
+            \ Pasadena/Deer Park area? My daughter has been stranded in a parking\
+            \ lot all night  \n\n\n      Q: Which parts of this sentence represent\
+            \ location descriptions?  \n\n\n      A: C10: Pasadena/Deer Park\n   \
+            \   \n      --\n      \n      Sentence: Allen Parkway, Memorial, Waugh\
+            \ overpass, Spotts park and Buffalo Bayou park completely under water\
+            \  \n\n\n      Q: Which parts of this sentence represent location descriptions?\
+            \  \n\n\n      A: C2: Allen Parkway; C2: Memorial; C2: Waugh overpass;\
+            \ C7: Spotts park; C7: Buffalo Bayou park\n      \n      --\n      \n\
+            \      Sentence: 9:00AM update video from Hogan St over White Oak Bayou,\
+            \ I-10, I-45: water down about 4' since last night \n\n\n      Q: Which\
+            \ parts of this sentence represent location descriptions?  \n\n\n    \
+            \  A: C5: Hogan St over White Oak Bayou; C3: I-10; C3: I-45\n      \n\
+            \      --\n      \n      Sentence: Need trailers/trucks to move dogs from\
+            \ Park Location: Whites Park Pavillion off I-10 exit 61 Anahuac TX \n\n\
+            \n      Q: Which parts of this sentence represent location descriptions?\
+            \  \n\n\n      A: C7: Whites Park Pavillion; C3: I-10; C4: exit 61; C9:\
+            \ Anahuac; C9: TX\n      \n      --\n      \n      Sentence: \\#Harvey\
+            \ does anyone know about the flooding conditions around Cypress Ridge\
+            \ High School?! \\#HurricaneHarvey  \n      Q: Which parts of this sentence\
+            \ represent location descriptions?  \n      A: C8: Cypress Ridge High\
+            \ School\n      \n      --\n      \n      Sentence: If you need a place\
+            \ to escape \\#HurricaneHarvey, The Willie De Leon Civic Center: 300 E.\
+            \ Main St in Uvalde is open as a shelter  \n\n\n      Q: Which parts of\
+            \ this sentence represent location descriptions?  \n\n\n      A: C7: The\
+            \ Willie De Leon Civic Center; C1: 300 E. Main St in Uvalde\n      \n\
+            \      --\n      \n      Sentence: \\#HurricaneHarvey INTENSE eye wall\
+            \ of category 4 Hurricane from Rockport, TX  \n\n\n      Q: Which parts\
+            \ of this sentence represent location descriptions?  \n\n\n      A: C9:\
+            \ Rockport; C9: TX\n      \n      --\n      \n      Sentence: Major flooding\
+            \ at Clay Rd \\& Queenston in west Houston. Lots of rescues going on for\
+            \ ppl trapped.  \n\n\n      Q: Which parts of this sentence represent\
+            \ location descriptions?  \n\n\n      A: C5: Clay Rd \\& Queenston; C9:\
+            \ Houston\n      \n      --\n      \n      Sentence: \\#HurricaneHarvey\
+            \ family needs rescuing at 11800 Grant Rd. Apt. 1009 in Cypress, Texas\
+            \ 77429  \n\n\n      Q: Which parts of this sentence represent location\
+            \ descriptions?  \n\n\n      A: C1: 11800 Grant Rd. Apt. 1009 in Cypress,\
+            \ Texas 77429\n      \n      --\n      \n      Sentence: Buffalo Bayou\
+            \ holding steady at 10,000 cfs at the gage near Terry Hershey Park  \n\
+            \n\n      Q: Which parts of this sentence represent location descriptions?\
+            \  \n\n\n      A: C6: Buffalo Bayou; C7: Terry Hershey Park\n      \n\
+            \      --\n      \n      Sentence: {{#1754761046443.text#}} \n\n\n   \
+            \   Q: Which parts of this sentence represent location descriptions? \
+            \ \n\n\n      A:\n\n\n\n      Each input sentence (Text) has already been\
+            \ processed by three different large language models (Qwen, GPT, DS),\
+            \ which give their own predictions of location descriptions and category\
+            \ labels (C1–C11). The arbitrator prompt is designed to guide the model\
+            \ through a step-by-step reasoning process:  \n\n\n1. Task understanding:\
+            \ The model first reads the input sentence, understands the disaster situation,\
+            \ and identifies the possible spans that may represent locations.  \n\n\
+            \n2. Model output comparison: The model then reviews the outputs of Qwen,\
+            \ GPT, and DS. It checks whether the predicted locations and their category\
+            \ codes are complete, consistent, and reasonable.  \n\n\n3. Quality check\
+            \ of predictions: Each location candidate is judged by several rules:\
+            \ the span must be complete (not a fragment), the category code must be\
+            \ logical (for example, not marking a city as C1), the format must follow\
+            \ C[number]: location text with semicolon separators, and the result must\
+            \ match the geographic information in the original sentence.  \n\n\n4.\
+            \ Category-based preference: The arbitrator prompt also includes instructions\
+            \ on which model to prefer for different categories. For example, {{#1756422209978.text#}}\
+            \ is preferred for C2, C3, C5, C6, C8, and C11; {{#1756422230011.text#}}\
+            \ is preferred for C10; C4 requires careful context analysis because all\
+            \ models have high recall but many errors; for C1, C7, and C9, all models\
+            \ perform well, so the output is chosen based on consistency or completeness.\
+            \ If different models give different but correct location descriptions,\
+            \ they can be merged. If the decision is still difficult, {{#1756422209978.text#}}\
+            \ output is taken as the final answer.  \n\n\n5. Final structured output:\
+            \ The final answer must not be empty, every location must have a valid\
+            \ category label, and duplicate or incomplete predictions are not allowed.\
+            \  \n\n\nAll outputs must be presented in the format A: C[number]: location1;\
+            \ C[number]: location2.  "
+        selected: true
+        structured_output_enabled: false
+        title: Arbitrator
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1754761053585'
+      position:
+        x: 781.1750937498359
+        y: 262.79461929078434
+      positionAbsolute:
+        x: 781.1750937498359
+        y: 262.79461929078434
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+          mode: chat
+          name: gpt-5
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: e6cda497-21db-41f6-9db5-f689b99546cc
+          role: system
+          text: "This is a set of location description recognition problems.\n   \
+            \   \n      The{{#1754761046443.text#}}is a sentence containing location\
+            \ descriptions.\n\n\n      The goal is to infer which parts of the sentence\
+            \ represent location descriptions, their categories, and split different\
+            \ location descriptions with ``;''.\n      \n      --\n      \n      Sentence:\
+            \ Streets Flooded: Almeda Genoa Rd. from Windmill Lakes Blvd. to Rowlett\
+            \ Rd. HurricaneHarvey Houston  \n\n\n      Q: Which parts of this sentence\
+            \ represent location descriptions?  \n\n\n      A: C11: Almeda Genoa Rd.\
+            \ from Windmill Lakes Blvd. to Rowlett Rd.; C9: Houston\n      \n    \
+            \  --\n      \n      Sentence: Anyone doing high water rescues in the\
+            \ Pasadena/Deer Park area? My daughter has been stranded in a parking\
+            \ lot all night  \n\n\n      Q: Which parts of this sentence represent\
+            \ location descriptions?  \n\n\n      A: C10: Pasadena/Deer Park\n   \
+            \   \n      --\n      \n      Sentence: Allen Parkway, Memorial, Waugh\
+            \ overpass, Spotts park and Buffalo Bayou park completely under water\
+            \  \n\n\n      Q: Which parts of this sentence represent location descriptions?\
+            \  \n\n\n      A: C2: Allen Parkway; C2: Memorial; C2: Waugh overpass;\
+            \ C7: Spotts park; C7: Buffalo Bayou park\n      \n      --\n      \n\
+            \      Sentence: 9:00AM update video from Hogan St over White Oak Bayou,\
+            \ I-10, I-45: water down about 4' since last night \n\n\n      Q: Which\
+            \ parts of this sentence represent location descriptions?  \n\n\n    \
+            \  A: C5: Hogan St over White Oak Bayou; C3: I-10; C3: I-45\n      \n\
+            \      --\n      \n      Sentence: Need trailers/trucks to move dogs from\
+            \ Park Location: Whites Park Pavillion off I-10 exit 61 Anahuac TX \n\n\
+            \n      Q: Which parts of this sentence represent location descriptions?\
+            \  \n\n\n      A: C7: Whites Park Pavillion; C3: I-10; C4: exit 61; C9:\
+            \ Anahuac; C9: TX\n      \n      --\n      \n      Sentence: \\#Harvey\
+            \ does anyone know about the flooding conditions around Cypress Ridge\
+            \ High School?! \\#HurricaneHarvey  \n      Q: Which parts of this sentence\
+            \ represent location descriptions?  \n      A: C8: Cypress Ridge High\
+            \ School\n      \n      --\n      \n      Sentence: If you need a place\
+            \ to escape \\#HurricaneHarvey, The Willie De Leon Civic Center: 300 E.\
+            \ Main St in Uvalde is open as a shelter  \n\n\n      Q: Which parts of\
+            \ this sentence represent location descriptions?  \n\n\n      A: C7: The\
+            \ Willie De Leon Civic Center; C1: 300 E. Main St in Uvalde\n      \n\
+            \      --\n      \n      Sentence: \\#HurricaneHarvey INTENSE eye wall\
+            \ of category 4 Hurricane from Rockport, TX  \n\n\n      Q: Which parts\
+            \ of this sentence represent location descriptions?  \n\n\n      A: C9:\
+            \ Rockport; C9: TX\n      \n      --\n      \n      Sentence: Major flooding\
+            \ at Clay Rd \\& Queenston in west Houston. Lots of rescues going on for\
+            \ ppl trapped.  \n\n\n      Q: Which parts of this sentence represent\
+            \ location descriptions?  \n\n\n      A: C5: Clay Rd \\& Queenston; C9:\
+            \ Houston\n      \n      --\n      \n      Sentence: \\#HurricaneHarvey\
+            \ family needs rescuing at 11800 Grant Rd. Apt. 1009 in Cypress, Texas\
+            \ 77429  \n\n\n      Q: Which parts of this sentence represent location\
+            \ descriptions?  \n\n\n      A: C1: 11800 Grant Rd. Apt. 1009 in Cypress,\
+            \ Texas 77429\n      \n      --\n      \n      Sentence: Buffalo Bayou\
+            \ holding steady at 10,000 cfs at the gage near Terry Hershey Park  \n\
+            \n\n      Q: Which parts of this sentence represent location descriptions?\
+            \  \n\n\n      A: C6: Buffalo Bayou; C7: Terry Hershey Park\n      \n\
+            \      --\n      \n      Sentence: {{#1754761046443.text#}}\n\n\n    \
+            \  Q: Which parts of this sentence represent location descriptions?  \n\
+            \n\n      A:"
+        selected: false
+        title: GPT
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1756422209978'
+      position:
+        x: 384
+        y: 110.57983044600078
+      positionAbsolute:
+        x: 384
+        y: 110.57983044600078
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.2
+            top_p: 0.9
+          mode: chat
+          name: qwen3-235b-a22b
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 8fffb11e-0200-4ed1-8cca-4d8ef860903a
+          role: system
+          text: "This is a set of location description recognition problems.\n   \
+            \   \n      The{{#1754761046443.text#}}is a sentence containing location\
+            \ descriptions.\n\n\n      The goal is to infer which parts of the sentence\
+            \ represent location descriptions, their categories, and split different\
+            \ location descriptions with ``;''.\n      \n      --\n      \n      Sentence:\
+            \ Streets Flooded: Almeda Genoa Rd. from Windmill Lakes Blvd. to Rowlett\
+            \ Rd. HurricaneHarvey Houston  \n\n\n      Q: Which parts of this sentence\
+            \ represent location descriptions?  \n\n\n      A: C11: Almeda Genoa Rd.\
+            \ from Windmill Lakes Blvd. to Rowlett Rd.; C9: Houston\n      \n    \
+            \  --\n      \n      Sentence: Anyone doing high water rescues in the\
+            \ Pasadena/Deer Park area? My daughter has been stranded in a parking\
+            \ lot all night  \n\n\n      Q: Which parts of this sentence represent\
+            \ location descriptions?  \n\n\n      A: C10: Pasadena/Deer Park\n   \
+            \   \n      --\n      \n      Sentence: Allen Parkway, Memorial, Waugh\
+            \ overpass, Spotts park and Buffalo Bayou park completely under water\
+            \  \n\n\n      Q: Which parts of this sentence represent location descriptions?\
+            \  \n\n\n      A: C2: Allen Parkway; C2: Memorial; C2: Waugh overpass;\
+            \ C7: Spotts park; C7: Buffalo Bayou park\n      \n      --\n      \n\
+            \      Sentence: 9:00AM update video from Hogan St over White Oak Bayou,\
+            \ I-10, I-45: water down about 4' since last night \n\n\n      Q: Which\
+            \ parts of this sentence represent location descriptions?  \n\n\n    \
+            \  A: C5: Hogan St over White Oak Bayou; C3: I-10; C3: I-45\n      \n\
+            \      --\n      \n      Sentence: Need trailers/trucks to move dogs from\
+            \ Park Location: Whites Park Pavillion off I-10 exit 61 Anahuac TX \n\n\
+            \n      Q: Which parts of this sentence represent location descriptions?\
+            \  \n\n\n      A: C7: Whites Park Pavillion; C3: I-10; C4: exit 61; C9:\
+            \ Anahuac; C9: TX\n      \n      --\n      \n      Sentence: \\#Harvey\
+            \ does anyone know about the flooding conditions around Cypress Ridge\
+            \ High School?! \\#HurricaneHarvey  \n      Q: Which parts of this sentence\
+            \ represent location descriptions?  \n      A: C8: Cypress Ridge High\
+            \ School\n      \n      --\n      \n      Sentence: If you need a place\
+            \ to escape \\#HurricaneHarvey, The Willie De Leon Civic Center: 300 E.\
+            \ Main St in Uvalde is open as a shelter  \n\n\n      Q: Which parts of\
+            \ this sentence represent location descriptions?  \n\n\n      A: C7: The\
+            \ Willie De Leon Civic Center; C1: 300 E. Main St in Uvalde\n      \n\
+            \      --\n      \n      Sentence: \\#HurricaneHarvey INTENSE eye wall\
+            \ of category 4 Hurricane from Rockport, TX  \n\n\n      Q: Which parts\
+            \ of this sentence represent location descriptions?  \n\n\n      A: C9:\
+            \ Rockport; C9: TX\n      \n      --\n      \n      Sentence: Major flooding\
+            \ at Clay Rd \\& Queenston in west Houston. Lots of rescues going on for\
+            \ ppl trapped.  \n\n\n      Q: Which parts of this sentence represent\
+            \ location descriptions?  \n\n\n      A: C5: Clay Rd \\& Queenston; C9:\
+            \ Houston\n      \n      --\n      \n      Sentence: \\#HurricaneHarvey\
+            \ family needs rescuing at 11800 Grant Rd. Apt. 1009 in Cypress, Texas\
+            \ 77429  \n\n\n      Q: Which parts of this sentence represent location\
+            \ descriptions?  \n\n\n      A: C1: 11800 Grant Rd. Apt. 1009 in Cypress,\
+            \ Texas 77429\n      \n      --\n      \n      Sentence: Buffalo Bayou\
+            \ holding steady at 10,000 cfs at the gage near Terry Hershey Park  \n\
+            \n\n      Q: Which parts of this sentence represent location descriptions?\
+            \  \n\n\n      A: C6: Buffalo Bayou; C7: Terry Hershey Park\n      \n\
+            \      --\n      \n      Sentence: {{#1754761046443.text#}}\n\n\n    \
+            \  Q: Which parts of this sentence represent location descriptions?  \n\
+            \n\n      A:"
+        selected: false
+        title: Qwen3
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1756422227528'
+      position:
+        x: 384
+        y: 241.24032224195514
+      positionAbsolute:
+        x: 384
+        y: 241.24032224195514
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.2
+            top_p: 1
+          mode: chat
+          name: deepseek-v3
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: a5d797d3-3a24-471f-979a-d6a9b90da89e
+          role: system
+          text: "This is a set of location description recognition problems.\n   \
+            \   \n      The{{#1754761046443.text#}}is a sentence containing location\
+            \ descriptions.\n\n\n      The goal is to infer which parts of the sentence\
+            \ represent location descriptions, their categories, and split different\
+            \ location descriptions with ``;''.\n      \n      --\n      \n      Sentence:\
+            \ Streets Flooded: Almeda Genoa Rd. from Windmill Lakes Blvd. to Rowlett\
+            \ Rd. HurricaneHarvey Houston  \n\n\n      Q: Which parts of this sentence\
+            \ represent location descriptions?  \n\n\n      A: C11: Almeda Genoa Rd.\
+            \ from Windmill Lakes Blvd. to Rowlett Rd.; C9: Houston\n      \n    \
+            \  --\n      \n      Sentence: Anyone doing high water rescues in the\
+            \ Pasadena/Deer Park area? My daughter has been stranded in a parking\
+            \ lot all night  \n\n\n      Q: Which parts of this sentence represent\
+            \ location descriptions?  \n\n\n      A: C10: Pasadena/Deer Park\n   \
+            \   \n      --\n      \n      Sentence: Allen Parkway, Memorial, Waugh\
+            \ overpass, Spotts park and Buffalo Bayou park completely under water\
+            \  \n\n\n      Q: Which parts of this sentence represent location descriptions?\
+            \  \n\n\n      A: C2: Allen Parkway; C2: Memorial; C2: Waugh overpass;\
+            \ C7: Spotts park; C7: Buffalo Bayou park\n      \n      --\n      \n\
+            \      Sentence: 9:00AM update video from Hogan St over White Oak Bayou,\
+            \ I-10, I-45: water down about 4' since last night \n\n\n      Q: Which\
+            \ parts of this sentence represent location descriptions?  \n\n\n    \
+            \  A: C5: Hogan St over White Oak Bayou; C3: I-10; C3: I-45\n      \n\
+            \      --\n      \n      Sentence: Need trailers/trucks to move dogs from\
+            \ Park Location: Whites Park Pavillion off I-10 exit 61 Anahuac TX \n\n\
+            \n      Q: Which parts of this sentence represent location descriptions?\
+            \  \n\n\n      A: C7: Whites Park Pavillion; C3: I-10; C4: exit 61; C9:\
+            \ Anahuac; C9: TX\n      \n      --\n      \n      Sentence: \\#Harvey\
+            \ does anyone know about the flooding conditions around Cypress Ridge\
+            \ High School?! \\#HurricaneHarvey  \n      Q: Which parts of this sentence\
+            \ represent location descriptions?  \n      A: C8: Cypress Ridge High\
+            \ School\n      \n      --\n      \n      Sentence: If you need a place\
+            \ to escape \\#HurricaneHarvey, The Willie De Leon Civic Center: 300 E.\
+            \ Main St in Uvalde is open as a shelter  \n\n\n      Q: Which parts of\
+            \ this sentence represent location descriptions?  \n\n\n      A: C7: The\
+            \ Willie De Leon Civic Center; C1: 300 E. Main St in Uvalde\n      \n\
+            \      --\n      \n      Sentence: \\#HurricaneHarvey INTENSE eye wall\
+            \ of category 4 Hurricane from Rockport, TX  \n\n\n      Q: Which parts\
+            \ of this sentence represent location descriptions?  \n\n\n      A: C9:\
+            \ Rockport; C9: TX\n      \n      --\n      \n      Sentence: Major flooding\
+            \ at Clay Rd \\& Queenston in west Houston. Lots of rescues going on for\
+            \ ppl trapped.  \n\n\n      Q: Which parts of this sentence represent\
+            \ location descriptions?  \n\n\n      A: C5: Clay Rd \\& Queenston; C9:\
+            \ Houston\n      \n      --\n      \n      Sentence: \\#HurricaneHarvey\
+            \ family needs rescuing at 11800 Grant Rd. Apt. 1009 in Cypress, Texas\
+            \ 77429  \n\n\n      Q: Which parts of this sentence represent location\
+            \ descriptions?  \n\n\n      A: C1: 11800 Grant Rd. Apt. 1009 in Cypress,\
+            \ Texas 77429\n      \n      --\n      \n      Sentence: Buffalo Bayou\
+            \ holding steady at 10,000 cfs at the gage near Terry Hershey Park  \n\
+            \n\n      Q: Which parts of this sentence represent location descriptions?\
+            \  \n\n\n      A: C6: Buffalo Bayou; C7: Terry Hershey Park\n      \n\
+            \      --\n      \n      Sentence: {{#1754761046443.text#}}\n\n\n    \
+            \  Q: Which parts of this sentence represent location descriptions?  \n\
+            \n\n      A:"
+        selected: false
+        title: Deepseek
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1756422230011'
+      position:
+        x: 393.09046353695453
+        y: 384.5781273677008
+      positionAbsolute:
+        x: 393.09046353695453
+        y: 384.5781273677008
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1756422230011'
+          - text
+          value_type: string
+          variable: Ans_Deepseek
+        - value_selector:
+          - '1756422227528'
+          - text
+          value_type: string
+          variable: Ans_Qwen3
+        - value_selector:
+          - '1756422209978'
+          - text
+          value_type: string
+          variable: Ans_GPT_5
+        - value_selector:
+          - '1754761053585'
+          - text
+          value_type: string
+          variable: Final
+        selected: false
+        title: 结束
+        type: end
+      height: 168
+      id: '1756423623976'
+      position:
+        x: 1067.7761967921265
+        y: 262.79461929078434
+      positionAbsolute:
+        x: 1067.7761967921265
+        y: 262.79461929078434
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: 48.39464064254534
+      y: 158.93761232156032
+      zoom: 0.5172741709934734
